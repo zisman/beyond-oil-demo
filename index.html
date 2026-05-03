@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond Oil Demo</title>
+
+<style>
+body{
+  font-family:Arial;
+  margin:0;
+  background:#f7f7f7;
+  color:#111;
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px;
+}
+h1{
+  font-size:48px;
+  margin-bottom:10px;
+}
+h2{
+  margin-top:40px;
+}
+.btn{
+  display:inline-block;
+  padding:12px 20px;
+  background:#bbd85b;
+  color:#111;
+  font-weight:bold;
+  border-radius:6px;
+  text-decoration:none;
+}
+.box{
+  background:#fff;
+  padding:20px;
+  margin-top:20px;
+  border-radius:10px;
+}
+input{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Beyond Oil Demo</h1>
+<p>Simple demo version for internal sharing</p>
+
+<a href="#roi" class="btn">Calculate ROI</a>
+
+<h2>ROI Calculator</h2>
+
+<div class="box">
+
+<label>Number of fryers</label>
+<input type="number" id="fryers" value="8">
+
+<label>Monthly oil cost per fryer ($)</label>
+<input type="number" id="cost" value="700">
+
+<label>Reduction (%)</label>
+<input type="number" id="reduction" value="50">
+
+<br><br>
+<button onclick="calc()" class="btn">Calculate</button>
+
+<h2 id="result">$33,600</h2>
+
+</div>
+
+</div>
+
+<script>
+function calc(){
+  let fryers = document.getElementById('fryers').value;
+  let cost = document.getElementById('cost').value;
+  let reduction = document.getElementById('reduction').value;
+
+  let yearly = fryers * cost * 12;
+  let savings = yearly * (reduction/100);
+
+  document.getElementById('result').innerHTML = "$" + Math.round(savings).toLocaleString();
+}
+</script>
+
+</body>
+</html>
