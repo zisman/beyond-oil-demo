@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyWings - מערכת ניהול מועדון</title>
+<link rel="stylesheet" href="css/style.css">
+<!-- Leaflet for maps -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ── Sidebar ── -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🪂</div>
+    <div>
+      <div class="logo-text">SkyWings</div>
+      <div class="logo-sub">Club Management</div>
+    </div>
+  </div>
+
+  <div class="nav-section-title">ראשי</div>
+  <a class="nav-item active" data-page="dashboard">
+    <span class="nav-icon">📊</span> לוח בקרה
+  </a>
+  <a class="nav-item" data-page="weather">
+    <span class="nav-icon">⛅</span> מזג אוויר
+  </a>
+
+  <div class="nav-section-title">ניהול לקוחות</div>
+  <a class="nav-item" data-page="marketing">
+    <span class="nav-icon">📣</span> שיווק ופרסום
+    <span class="nav-badge" id="badge-leads">8</span>
+  </a>
+  <a class="nav-item" data-page="members">
+    <span class="nav-icon">👥</span> חברי מועדון
+  </a>
+  <a class="nav-item" data-page="students">
+    <span class="nav-icon">🎓</span> תלמידים
+  </a>
+  <a class="nav-item" data-page="flights">
+    <span class="nav-icon">🪂</span> טיסות חוויה
+    <span class="nav-badge" id="badge-flights">5</span>
+  </a>
+
+  <div class="nav-section-title">תפעול</div>
+  <a class="nav-item" data-page="equipment">
+    <span class="nav-icon">🔧</span> ציוד
+    <span class="nav-badge" id="badge-equip" style="background:var(--red)">2</span>
+  </a>
+  <a class="nav-item" data-page="suppliers">
+    <span class="nav-icon">🏭</span> ספקים
+  </a>
+  <a class="nav-item" data-page="routes">
+    <span class="nav-icon">🗺️</span> מסלולי טיסה
+  </a>
+
+  <div class="nav-section-title">קהילה</div>
+  <a class="nav-item" data-page="community">
+    <span class="nav-icon">💬</span> קהילה
+  </a>
+  <a class="nav-item" data-page="learning">
+    <span class="nav-icon">📚</span> אזור למידה
+  </a>
+
+  <div style="flex:1"></div>
+  <div style="padding:14px 18px;border-top:1px solid rgba(255,255,255,.1)">
+    <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.7)">
+      <div class="avatar" style="width:32px;height:32px;font-size:12px">ב</div>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:#fff">ברק שלום</div>
+        <div style="font-size:10px">מנהל מועדון</div>
+      </div>
+      <a href="index.html" style="margin-right:auto;color:rgba(255,255,255,.5);font-size:13px" title="יציאה">↩</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Top Bar ── -->
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" style="display:none" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+  <div class="topbar-title" id="topbar-title">לוח בקרה</div>
+  <div class="topbar-weather" onclick="App.navigate('weather')">
+    ⛅ 22°C | 🌬️ 18 קמ"ש מערב | ✈️ מצוין לטיסה
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="notif-btn" title="התראות" style="position:relative">
+      🔔
+      <span class="notif-dot"></span>
+      <span id="notif-count" style="position:absolute;top:-4px;left:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:1px 4px;border-radius:8px;min-width:16px;text-align:center;display:none"></span>
+    </button>
+    <div class="avatar" title="ברק שלום - מנהל מועדון">ב</div>
+  </div>
+</header>
+
+<!-- ── Notifications Panel ── -->
+<div class="notif-panel" id="notif-panel">
+  <div style="padding:12px 16px;font-weight:700;border-bottom:1px solid var(--border);display:flex;justify-content:space-between">
+    התראות
+    <button onclick="document.getElementById('notif-panel').classList.remove('open')" style="background:none;border:none;cursor:pointer;font-size:16px">✕</button>
+  </div>
+  <div id="notif-list"></div>
+</div>
+
+<!-- ── Main Content ── -->
+<main class="main">
+  <div id="page-dashboard"  class="page active"></div>
+  <div id="page-marketing"  class="page"></div>
+  <div id="page-members"    class="page"></div>
+  <div id="page-students"   class="page"></div>
+  <div id="page-flights"    class="page"></div>
+  <div id="page-equipment"  class="page"></div>
+  <div id="page-suppliers"  class="page"></div>
+  <div id="page-weather"    class="page"></div>
+  <div id="page-community"  class="page"></div>
+  <div id="page-routes"     class="page"></div>
+  <div id="page-learning"   class="page"></div>
+</main>
+
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+<script>
+// Auth guard
+if (!sessionStorage.getItem('sw_auth')) {
+  window.location.href = 'index.html';
+}
+
+// Populate notification panel
+document.addEventListener('DOMContentLoaded', () => {
+  const notifs = DB.getAll('notifications');
+  document.getElementById('notif-list').innerHTML = notifs.map(n =>
+    `<div class="notif-item ${!n.read?'unread':''}">
+      <div class="notif-title">${n.title}</div>
+      <div>${n.message}</div>
+      <div class="notif-time">${n.time}</div>
+    </div>`
+  ).join('');
+  const cnt = notifs.filter(n=>!n.read).length;
+  const badge = document.getElementById('notif-count');
+  if (badge) { badge.textContent = cnt; badge.style.display = cnt ? 'block' : 'none'; }
+});
+</script>
+</body>
+</html>
